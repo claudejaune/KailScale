@@ -1,0 +1,20 @@
+#!/bin/sh
+# Receive Taildrop files into a directory (default ~/Downloads).
+#
+# Runs `tailscale file get --wait` in a loop: each successful cycle means new
+# files arrived, which we announce with a notification. Intended to run as a
+# systemd --user service; see systemd/plasma-tailscale-receive.service in this
+# repository for the unit file.
+set -u
+
+dest="${1:-$HOME/Downloads}"
+mkdir -p "$dest"
+
+while true; do
+    if tailscale file get --wait --conflict=rename "$dest" >/dev/null 2>&1; then
+        notify-send "Taildrop" "File received in $dest"
+    else
+        # tailscaled down or CLI error: back off instead of spinning.
+        sleep 5
+    fi
+done

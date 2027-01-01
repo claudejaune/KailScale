@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "io.kailscale.plasmoid",
+        "Name": "KailScale",
+        "Description": "Tailscale connection state, machines and exit nodes in the panel",
+        "Version": "0.1.0",
+        "License": "MIT",
+        "EnabledByDefault": true,
+        "Category": "Utilities",
+        "Icon": "network-vpn"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

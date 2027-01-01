@@ -1,0 +1,11 @@
+[Unit]
+Description=Receive Tailscale Taildrop files into ~/Downloads
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/tailscale-receive
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
